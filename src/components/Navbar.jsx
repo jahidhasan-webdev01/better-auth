@@ -2,18 +2,18 @@ import Link from "next/link";
 
 const Navbar = () => {
     return (
-        <div className="bg-base-100 shadow-sm">
-            <div className="container mx-auto navbar">
-                <div className="navbar-start">
+        <div className="pt-10 pb-5 border-b border-gray-200">
+            <div className="container mx-auto flex justify-between">
+                <div className="">
                     <Link href={"/"} className="font-bold">Better AUTH</Link>
                 </div>
-                
-                <div className="navbar-end">
-                    <Link href={"/auth/signup"} className="btn btn-sm btn-primary">Sign Up</Link>
+
+                <div className="">
+                    <Link href={"/auth/signup"} className="text-sm bg-blue-500 text-white font-bold px-5 py-2 rounded-sm">Sign Up</Link>
                 </div>
             </div>
         </div>
     );
 };
- 
+
 export default Navbar;
