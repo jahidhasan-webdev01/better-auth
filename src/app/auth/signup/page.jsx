@@ -2,6 +2,7 @@
 import { authClient } from "@/lib/auth-client";
 import { Check } from "@gravity-ui/icons";
 import { Button, Description, FieldError, Form, Input, Label, TextField } from "@heroui/react";
+import toast from "react-hot-toast";
 
 const SignUpPage = () => {
     const onSubmit = async (e) => {
@@ -13,7 +14,16 @@ const SignUpPage = () => {
             name: userData.name,
             email: userData.email,
             password: userData.password,
+            callbackURL: "/",
         });
+
+        if (data) {
+            toast.success("User created successfully");
+        }
+
+        if (error) {
+            toast.error(error?.message || "Something went wrong!")
+        }
 
         console.log("Data: ", data);
         console.log("Error: ", error);
@@ -22,6 +32,8 @@ const SignUpPage = () => {
     return (
         <div className="h-screen flex items-center justify-center">
             <Form className="flex w-96 flex-col gap-4 bg-gray-50 border border-gray-300 rounded-lg p-5" onSubmit={onSubmit}>
+                <h1 className="font-bold text-xl">Sign Up</h1>
+
                 <TextField
                     isRequired
                     name="name"
